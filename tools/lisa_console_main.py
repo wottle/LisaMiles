@@ -27,6 +27,8 @@ def main(port):
                     return
 
     read_for(5)
+    os.write(fd, b'\r')                 # wake the Workshop prompt first: after a transfer the keys can land nowhere
+    read_for(3)
     for key in b'scmy':                 # System-mgr, Console, Main, Yes
         os.write(fd, bytes([key]))
         read_for(3)
